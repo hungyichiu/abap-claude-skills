@@ -226,7 +226,7 @@ Designs a full set of test cases for an ABAP program, especially one that was bu
 
 ### 它的做法 How it works
 
-1. 八個面向逐一檢查：正常流程、邊界值、異常、空資料、大量資料、權限、重複執行、跨期間跨組織。不適用的要寫「不適用，因為……」，不默默跳過。
+1. 九個面向逐一檢查：正常流程、邊界值、異常、空資料、大量資料、權限、重複執行、跨期間跨組織，改既有程式時再加既有功能回歸（改版前後同條件比對）。不適用的要寫「不適用，因為……」，不默默跳過。
 2. 先做，不先問：驗證範圍、環境、通過標準用最保守的假設直接產出，三個問題放進文件的「請主管確認」區。
 3. 讀程式碼找到的高風險疑點放最前面，每一條對應到哪個案例會把它測出來。
 4. 寫入類案例一律記前值、執行、記後值、逐欄比對、`SM13` 查 update，沒該變的欄位被改到也算 bug。
@@ -235,7 +235,7 @@ Designs a full set of test cases for an ABAP program, especially one that was bu
 
 <!-- -->
 
-1. Eight angles, checked one by one: happy path, edge cases, errors, empty data, volume, authorization, re-runs, and cross-period / cross-org. Angles that don't apply say "not applicable, because…" instead of being skipped silently.
+1. Nine angles, checked one by one: happy path, edge cases, errors, empty data, volume, authorization, re-runs, cross-period / cross-org, and, when changing an existing program, regression (same inputs run before and after the change, then compared). Angles that don't apply say "not applicable, because…" instead of being skipped silently.
 2. Do first, ask later: scope, environment and pass criteria start from the most conservative assumptions, and the three open questions go into a "for your manager to confirm" section.
 3. High-risk findings from reading the code come first, each mapped to the test case that will expose it.
 4. Every write test follows the same order: record before values, run, record after values, compare field by field, check `SM13`. A field that changed but shouldn't have is a bug too.
