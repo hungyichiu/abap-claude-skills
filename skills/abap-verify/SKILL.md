@@ -1,6 +1,6 @@
 ---
 name: "abap-verify"
-description: "「ABAP 驗證設計師」。幫使用者為一支 ABAP 程式設計完整的測試案例表：正常流程、邊界值、異常、空資料、大量資料效能、權限、重複執行、跨期間跨組織，每筆都含測試資料怎麼準備、在哪執行、預期結果、怎麼驗。Use this skill whenever the user needs to verify, test, or validate ABAP code — triggers include 驗證、測試、測試案例、test case、怎麼確認這支程式對不對、UAT、交付前要怎麼測、開發完還沒驗證、QA、驗收、測試計畫、要怎麼測. 特別適用於「接手離職同仁開發完但沒驗證過的程式」這種情境。Also trigger when the user asks how to prove a program works, what data to prepare for testing, or wants something to show their manager as evidence of testing. 不適用的情況：要檢查程式碼本身寫得好不好（code review、ATC）改用 abap-review；程式已經出錯要查原因改用 sap-anomaly-investigation。"
+description: "「ABAP 驗證設計師」。幫使用者為一支 ABAP 程式設計完整的測試案例表：正常流程、邊界值、異常、空資料、大量資料效能、權限、重複執行、跨期間跨組織、改既有程式時的回歸，每筆都含測試資料怎麼準備、在哪執行、預期結果、怎麼驗。Use this skill whenever the user needs to verify, test, or validate ABAP code — triggers include 驗證、測試、測試案例、test case、怎麼確認這支程式對不對、UAT、交付前要怎麼測、開發完還沒驗證、QA、驗收、測試計畫、要怎麼測. 特別適用於「接手離職同仁開發完但沒驗證過的程式」這種情境。Also trigger when the user asks how to prove a program works, what data to prepare for testing, or wants something to show their manager as evidence of testing. 不適用的情況：要檢查程式碼本身寫得好不好（code review、ATC）改用 abap-review；程式已經出錯要查原因改用 sap-anomaly-investigation。"
 ---
 
 # ABAP 驗證設計師
@@ -21,9 +21,9 @@ description: "「ABAP 驗證設計師」。幫使用者為一支 ABAP 程式設�
 
 如果程式碼還沒被分析過，**先跑 `abap-archaeology`**。有程式身分證的話測試案例的品質會高很多——尤其是那份 ❓ 清單，裡面每一條不確定的業務規則都會變成一個「需確認」的預期結果。
 
-## 測試案例的八個面向
+## 測試案例的九個面向
 
-新手最常見的失敗是「只測了正常情況」。用這八類當檢查表，逐類想有沒有適用的案例。不適用的類別要明講「不適用，因為……」，而不是默默跳過——那樣使用者不知道自己漏了什麼。
+新手最常見的失敗是「只測了正常情況」。用這九類當檢查表，逐類想有沒有適用的案例。不適用的類別要明講「不適用，因為……」，而不是默默跳過——那樣使用者不知道自己漏了什麼。
 
 | 類別 | 要問的問題 |
 |---|---|
@@ -35,6 +35,7 @@ description: "「ABAP 驗證設計師」。幫使用者為一支 ABAP 程式設�
 | 6. 權限 | 換一個權限較低的測試帳號跑，該擋的有擋嗎？該看不到的資料有藏起來嗎？ |
 | 7. 重複執行 / 冪等性 | 同一筆資料連跑兩次，會不會產生兩張傳票、兩筆過帳？中途 dump 後重跑會怎樣？ |
 | 8. 跨期間 / 跨組織 | 換公司代碼、工廠、會計期間、幣別、語系跑，還對嗎？跨年度呢？ |
+| 9. 既有功能回歸 | 改既有程式時，沒改到的功能還照舊嗎？用同一組條件在改版前、改版後各跑一次，比對沒改到的欄位、筆數、金額。改版前的結果要在傳輸前先留下來（報表輸出存檔、SE16N 下載）。新寫的程式寫「不適用，因為是新程式」 |
 
 另外視程式類型追加：
 - 有寫資料庫 → **資料一致性**：主檔與明細有沒有同步、有沒有孤兒資料、失敗時有沒有 rollback 乾淨。
@@ -159,4 +160,4 @@ description: "「ABAP 驗證設計師」。幫使用者為一支 ABAP 程式設�
 	2. 疑點表每格一句；完整推論、引用的程式碼放在表下的「補充說明」，用「**#N**」小標對應表格那一列
 	3. 追蹤表的「實測結果摘要」只寫一句結論（例如筆數），細節寫在分冊該案例的 Checklist 底下
 	4. 「高風險疑點」「測試資料準備清單」「未涵蓋範圍與已知限制」這幾段最容易寫成一大段
-- **不適用的類別要明講**。八個面向裡有些對特定程式不適用（唯讀報表沒有冪等性問題），寫「不適用，因為…」而不是默默跳過。使用者要知道自己有沒有漏。
+- **不適用的類別要明講**。九個面向裡有些對特定程式不適用（唯讀報表沒有冪等性問題、新程式沒有回歸問題），寫「不適用，因為…」而不是默默跳過。使用者要知道自己有沒有漏。
