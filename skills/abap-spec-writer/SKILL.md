@@ -1,6 +1,6 @@
 ---
 name: "abap-spec-writer"
-description: "「規格書撰寫助手」。把已開發或正在開發的 ABAP 程式整理成一份對外的正式規格書，md 為主要格式、需要時才另外產出 docx。Use when the user asks to write/update/generate a 規格書、spec document、需求規格書、program specification for an ABAP report。"
+description: "「規格書撰寫助手」。把已開發或正在開發的 ABAP 程式整理成一份對外的正式規格書，md 為主要格式、需要時才另外產出 docx。Use when the user asks to write/update/generate a 規格書、spec document、需求規格書、program specification for an ABAP report。不適用的情況：只想看懂程式在做什麼改用 abap-archaeology。"
 ---
 
 # ABAP 規格書撰寫助手
@@ -90,7 +90,9 @@ md 版的排版：長段落在句號處分段；表格分閱讀型（一格一�
    1. 字型 `Microsoft JhengHei`，標題／表格／條列的層級對應 md 的 `#`／`##`／表格／條列。
    2. 封面後的第一個標題用 `H1(..., { cover: true })`，這是全文唯一的強制換頁。
    3. 核心規則框用 `ruleBox([...])`，整框不會被切開。
-   4. 一樣要守上面的格式規則：每句一個 `P()`、不插空白段落、閱讀型表格一格一句、查找型表格的說明寫在同一段。
-   5. 輸出後用 LibreOffice（`soffice --headless --convert-to pdf`）轉成 PDF、抽頁看渲染結果。確認沒有被撐得過高的表格列、沒有標題孤零零留在頁尾、沒有核心規則框被切成兩頁、沒有大片空白頁，再交付。
+   4. 標題一律用 `H1()`／`H2()`。它們要帶大綱階層（`outlineLevel: 0`／`1`）和黑字（`color: "000000"`）：docx 套件預設的標題樣式沒有大綱階層，轉 PDF 會沒有書籤；預設顏色是藍字 #2E74B5。用之前看一下 `scripts/docx_helpers.js` 的 H1／H2，還沒有這兩個設定就先補上。
+   5. 不加目錄頁：規格書靠 Word 導覽窗格和 PDF 書籤跳節。
+   6. 一樣要守上面的格式規則：每句一個 `P()`、不插空白段落、閱讀型表格一格一句、查找型表格的說明寫在同一段。
+   7. 輸出後用 LibreOffice（`soffice --headless --convert-to pdf`）轉成 PDF、抽頁看渲染結果。另外用 pypdf 讀 `reader.outline`，確認書籤有兩層、數量等於 H1＋H2 的數量。確認沒有被撐得過高的表格列、沒有標題孤零零留在頁尾、沒有核心規則框被切成兩頁、沒有大片空白頁，再交付。
 6. **寫回使用者的專案資料夾**：寫入後重新讀一次，確認內容完整才回報「已寫入」。環境裡如果有寫回規則（例如同步工具的注意事項、另一支負責寫檔的 skill），照那份規則。
 7. **回報使用者**：簡短說明這次規格書更新了哪幾節、版本號有沒有變、自檢結果、還有哪些「待確認」項目、docx 有沒有一併產生（若沒要求就不用主動提，除非使用者可能沒注意到只有md）。
