@@ -22,14 +22,14 @@ function P(text, opts = {}) {
 // cover: true 用在封面後的第一個 H1（「1. 文件資訊」），這是全文唯一的強制換頁
 function H1(text, { cover = false } = {}) {
   return new Paragraph({
-    heading: HeadingLevel.HEADING_1, spacing: { before: 360, after: 160 }, keepNext: true, pageBreakBefore: cover,
-    children: [new TextRun({ text, bold: true, font: FONT, size: 30 })],
+    heading: HeadingLevel.HEADING_1, outlineLevel: 0, spacing: { before: 360, after: 160 }, keepNext: true, pageBreakBefore: cover,
+    children: [new TextRun({ text, bold: true, font: FONT, size: 30, color: "000000" })],
   });
 }
 function H2(text) {
   return new Paragraph({
-    heading: HeadingLevel.HEADING_2, spacing: { before: 260, after: 140 }, keepNext: true,
-    children: [new TextRun({ text, bold: true, font: FONT, size: 25 })],
+    heading: HeadingLevel.HEADING_2, outlineLevel: 1, spacing: { before: 260, after: 140 }, keepNext: true,
+    children: [new TextRun({ text, bold: true, font: FONT, size: 25, color: "000000" })],
   });
 }
 function bullet(text) {
